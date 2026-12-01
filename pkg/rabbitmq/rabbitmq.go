@@ -1,9 +1,17 @@
 package rabbitmq
 
-import amqp "github.com/rabbitmq/amqp091-go"
+import (
+	"os"
 
-func OpenChannel()(*amqp.Channel, error) {
-	conn, err := amqp.Dial("amqp://guest:guest@localhost:5672/")
+	amqp "github.com/rabbitmq/amqp091-go"
+)
+
+func OpenChannel() (*amqp.Channel, error) {
+	url := os.Getenv("RABBITMQ_URL")
+	if url == "" {
+		url = "amqp://guest:guest@localhost:5672/"
+	}
+	conn, err := amqp.Dial(url)
 	if err != nil{
 		return nil, err
 	}

@@ -3,7 +3,7 @@ package database
 import (
 	"database/sql"
 
-	"github.com/victor-rva/projeto01_GO/internal/entity"
+	"github.com/victor-rva/order-processor/internal/entity"
 )
 
 type OrderRepository struct{

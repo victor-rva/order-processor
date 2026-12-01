@@ -6,7 +6,7 @@ import (
 
 	// "github.com/go-chi/chi/v5"
 	// "github.com/go-chi/chi/v5/middleware"
-	"github.com/victor-rva/projeto01_GO/internal/entity"
+	"github.com/victor-rva/order-processor/internal/entity"
 	"github.com/labstack/echo/v4"
 )
 

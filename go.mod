@@ -1,4 +1,4 @@
-module github.com/victor-rva/projeto01_GO
+module github.com/victor-rva/order-processor
 
 go 1.21.6
 

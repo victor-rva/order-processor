@@ -7,9 +7,9 @@ import (
 
 	_ "github.com/mattn/go-sqlite3"
 	amqp "github.com/rabbitmq/amqp091-go"
-	"github.com/victor-rva/projeto01_GO/internal/infra/database"
-	"github.com/victor-rva/projeto01_GO/internal/usecase"
-	"github.com/victor-rva/projeto01_GO/pkg/rabbitmq"
+	"github.com/victor-rva/order-processor/internal/infra/database"
+	"github.com/victor-rva/order-processor/internal/usecase"
+	"github.com/victor-rva/order-processor/pkg/rabbitmq"
 )
 
 //import "honnef.co/go/tools/printf"
@@ -20,6 +20,10 @@ func main() {
 		panic(err)
 	}
 	defer db.Close() //defer espera tudo rodar e depois execeuta o close (que encerra a conexão)
+	_, err = db.Exec("CREATE TABLE IF NOT EXISTS orders (id TEXT PRIMARY KEY, price REAL, tax REAL, final_price REAL)")
+	if err != nil {
+		panic(err)
+	}
 	orderRepository := database.NewOrderRepository(db)
 	uc := usecase.NewCalculateFinalPrice(orderRepository)
 	ch, err := rabbitmq.OpenChannel()
